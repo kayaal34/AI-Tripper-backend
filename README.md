@@ -38,8 +38,8 @@ AI-Tripper-backend/
 │── services/
 │   ├── llm_service.py         # OpenAI ile yer önerisi üretimi
 │   ├── route_service.py       # Google Maps Directions ile rota oluşturma
-│── main.py                    # FastAPI ana uygulaması
-│── requirements.txt           # Bağımlılıklar
+│── tests/                     # pytest testleri (API ve servisler, ağ çağrısı yok)
+│── main.py                    # FastAPI ana uygulaması│── requirements.txt           # Bağımlılıklar
 └── README.md                  # Proje dökümanı
 
 🔧 Kurulum
@@ -113,7 +113,26 @@ Backend mekanları Google Maps’e gönderir
 
 Optimize edilmiş rota döner
 
+🩺 GET /health
+
+Sunucunun ayakta olduğunu kontrol eder: `{"status": "ok"}`
+
+⚠️ Hatalar
+
+- Geçersiz istek gövdesi (örn. `stop_count` 2-10 dışında, boş `city` veya `interests`) için `422` döner.
+- OpenAI geçerli bir yer listesi vermezse ya da Google Directions rota döndüremezse `502` döner ve `detail` alanında nedeni yazar.
+
+🧪 Testler
+
+```bash
+pip install pytest
+python -m pytest -q
+```
+
+Testler OpenAI ve Google çağrılarını taklit eder; API anahtarı gerekmez.
+
 📬 İletişim
+
 
 Herhangi bir soru için:
 📧 kayaal34 — GitHub Issues üzerinden ulaşabilirsiniz.
